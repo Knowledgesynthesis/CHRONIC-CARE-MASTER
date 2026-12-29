@@ -2,7 +2,6 @@ import type { SelfTest } from './types';
 import { TESTS as dg } from './dg';
 import { TESTS as dt } from './dt';
 import { TESTS as hm } from './hm';
-import { TESTS as hx } from './hx';
 import { TESTS as fa } from './fa';
 import { TESTS as fb } from './fb';
 import { TESTS as aa } from './aa';
@@ -24,4 +23,4 @@ import { TESTS as longrun } from '../longrun';
 
 export type { SelfTest };
 /** Hand-worked numbers every formula must reproduce; run by scripts/check-content.ts before each build. */
-export const SELF_TESTS: SelfTest[] = [...growth, ...longrun, ...dg, ...dt, ...hm, ...hx, ...fa, ...fb, ...aa, ...ab, ...ca, ...cb, ...md, ...ax, ...nm, ...rx, ...pl, ...ol, ...cc, ...cd, ...tr, ...cl];
+export const SELF_TESTS: SelfTest[] = [...growth, ...longrun, ...dg, ...dt, ...hm, ...fa, ...fb, ...aa, ...ab, ...ca, ...cb, ...md, ...ax, ...nm, ...rx, ...pl, ...ol, ...cc, ...cd, ...tr, ...cl];

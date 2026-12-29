@@ -2,7 +2,6 @@ import type { Domain } from './types';
 import { DOMAIN as dg } from './domains/dg';
 import { DOMAIN as dt } from './domains/dt';
 import { DOMAIN as hm } from './domains/hm';
-import { DOMAIN as hx } from './domains/hx';
 import { DOMAIN as fa } from './domains/fa';
 import { DOMAIN as fb } from './domains/fb';
 import { DOMAIN as aa } from './domains/aa';
@@ -20,6 +19,6 @@ import { DOMAIN as cd } from './domains/cd';
 import { DOMAIN as tr } from './domains/tr';
 import { DOMAIN as cl } from './domains/cl';
 
-export const DOMAINS: Domain[] = [dg, dt, hm, hx, fa, fb, aa, ab, ca, cb, md, ax, nm, rx, pl, ol, cc, cd, tr, cl];
+export const DOMAINS: Domain[] = [dg, dt, hm, fa, fb, aa, ab, ca, cb, md, ax, nm, rx, pl, ol, cc, cd, tr, cl];
 export const ALL_SOURCES = DOMAINS.flatMap((d) => d.sources);
 export const ALL_NOT_CONFIRMED = DOMAINS.flatMap((d) => d.notConfirmed);
