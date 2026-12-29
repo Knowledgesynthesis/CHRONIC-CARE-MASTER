@@ -1,0 +1,25 @@
+import type { Domain } from './types';
+import { DOMAIN as dg } from './domains/dg';
+import { DOMAIN as dt } from './domains/dt';
+import { DOMAIN as hm } from './domains/hm';
+import { DOMAIN as hx } from './domains/hx';
+import { DOMAIN as fa } from './domains/fa';
+import { DOMAIN as fb } from './domains/fb';
+import { DOMAIN as aa } from './domains/aa';
+import { DOMAIN as ab } from './domains/ab';
+import { DOMAIN as ca } from './domains/ca';
+import { DOMAIN as cb } from './domains/cb';
+import { DOMAIN as md } from './domains/md';
+import { DOMAIN as ax } from './domains/ax';
+import { DOMAIN as nm } from './domains/nm';
+import { DOMAIN as rx } from './domains/rx';
+import { DOMAIN as pl } from './domains/pl';
+import { DOMAIN as ol } from './domains/ol';
+import { DOMAIN as cc } from './domains/cc';
+import { DOMAIN as cd } from './domains/cd';
+import { DOMAIN as tr } from './domains/tr';
+import { DOMAIN as cl } from './domains/cl';
+
+export const DOMAINS: Domain[] = [dg, dt, hm, hx, fa, fb, aa, ab, ca, cb, md, ax, nm, rx, pl, ol, cc, cd, tr, cl];
+export const ALL_SOURCES = DOMAINS.flatMap((d) => d.sources);
+export const ALL_NOT_CONFIRMED = DOMAINS.flatMap((d) => d.notConfirmed);
