@@ -11,7 +11,7 @@ const clean = (s: string) => s.replace(/<!--[\s\S]*?-->/g, '').trim();
 const US: NoteLink = { label: 'American Heart Association and American College of Cardiology 2025. High blood pressure guideline', url: 'https://professional.heart.org/en/science-news/2025-high-blood-pressure-guideline' };
 const ESC: NoteLink = { label: 'European Society of Cardiology 2024. Guidelines for elevated blood pressure and hypertension', url: 'https://www.escardio.org/Guidelines/Clinical-Practice-Guidelines/Elevated-blood-pressure-and-hypertension' };
 const SISTERS: NoteLink[] = [
-  { label: 'Hypertension: drugs, doses and a titration simulator, on Therapy Master', url: 'https://therapy-master.vercel.app/learn/htn' },
+  { label: 'Hypertension: drugs, doses and a titration simulator, on Therapy Master', url: 'https://therapy-master.vercel.app/topics/htn' },
   { label: 'Hypertension, on Cardio Master', url: 'https://cardio-master.vercel.app/learn/hypertension' },
 ];
 
