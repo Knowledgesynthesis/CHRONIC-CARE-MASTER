@@ -17,7 +17,7 @@ import {
 
 const RED = 'hsl(350 72% 50%)';
 const GREEN = 'hsl(150 60% 38%)';
-const AMBER = 'hsl(38 92% 46%)';
+const AMBER = 'hsl(32 92% 40%)';
 const BLUE = 'hsl(212 75% 52%)';
 const VIOLET = 'hsl(262 60% 58%)';
 const MUTED = 'fill-current text-muted-foreground';

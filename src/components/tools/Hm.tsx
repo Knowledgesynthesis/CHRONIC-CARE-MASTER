@@ -19,7 +19,7 @@ import {
   type ArmPos, type CauseId, type Cuff, type Dip, type KidStep, type Life, type Pattern, type Plan, type Sex, type Slip, type Trial, type UsStage,
 } from '@/lib/clinical/hm';
 
-const RED = 'hsl(350 72% 50%)'; const GREEN = 'hsl(150 60% 38%)'; const AMBER = 'hsl(38 92% 46%)'; const BLUE = 'hsl(212 75% 52%)';
+const RED = 'hsl(350 72% 50%)'; const GREEN = 'hsl(150 60% 38%)'; const AMBER = 'hsl(32 92% 40%)'; const BLUE = 'hsl(212 75% 52%)';
 const STAGE_COLOR: Record<UsStage, string> = { normal: GREEN, elevated: AMBER, stage1: 'hsl(22 88% 50%)', stage2: RED };
 const Go = ({ id, children }: { id: string; children: ReactNode }) => <Link to={`/learn/${id}`} className="font-medium text-primary hover:underline">{children}</Link>;
 function Chip({ on, onClick, children, disabled, tone }: { on: boolean; onClick: () => void; children: ReactNode; disabled?: boolean; tone?: 'right' | 'wrong' }) {

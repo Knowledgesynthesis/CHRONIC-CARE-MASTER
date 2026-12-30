@@ -25,7 +25,7 @@ export function Trend({ series, x, y, xLabel, yLabel, title, band, marks = [], n
       {band && <g><rect x={L} width={W - L - R} y={sy(band.hi)} height={Math.max(1, sy(band.lo) - sy(band.hi))} fill="hsl(150 60% 45% / .16)" />{band.label && <text x={W - R - 3} y={Math.min(h - B - 4, sy(band.hi) + f + 1)} textAnchor="end" fontSize={f * 0.92} className="fill-emerald-700 dark:fill-emerald-300">{band.label}</text>}</g>}
       <g className="text-muted-foreground" fontSize={f}>
         {(yTicks ?? ticks(y[0], y[1], 5)).map((v) => <g key={`y${v}`}><line x1={L} x2={W - R} y1={sy(v)} y2={sy(v)} stroke="currentColor" strokeOpacity={0.14} /><text x={L - 4} y={sy(v) + f / 3} textAnchor="end" fill="currentColor">{v}</text></g>)}
-        {(xTicks ?? ticks(x[0], x[1], 6)).map((v) => <g key={`x${v}`}><line x1={sx(v)} x2={sx(v)} y1={h - B} y2={h - B + 3} stroke="currentColor" strokeOpacity={0.6} /><text x={sx(v)} y={h - B + f + 3} textAnchor="middle" fill="currentColor">{fmtX ? fmtX(v) : v}</text></g>)}
+        {(xTicks ?? ticks(x[0], x[1], 6)).map((v) => <g key={`x${v}`}><line x1={sx(v)} x2={sx(v)} y1={h - B} y2={h - B + 3} stroke="currentColor" strokeOpacity={0.6} /><text x={sx(v)} y={h - B + f + 3} textAnchor={fmtX && sx(v) > W - 18 ? 'end' : 'middle'} fill="currentColor">{fmtX ? fmtX(v) : v}</text></g>)}
         <path d={`M${L},${top - 4}V${h - B}H${W - R}`} fill="none" stroke="currentColor" strokeOpacity={0.6} />
         <text x={(L + W - R) / 2} y={h - 3} textAnchor="middle" fill="currentColor">{xLabel}</text>
         <text x={L} y={top > 20 ? 9 : 8} fill="currentColor">{yLabel}</text>

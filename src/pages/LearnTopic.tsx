@@ -43,7 +43,7 @@ export default function LearnTopic() {
         <h2 className="mb-2 flex items-center gap-2 font-semibold"><Lightbulb className="h-4 w-4 text-amber-500" /> The ideas to keep</h2>
         <ol className="space-y-2">
           {t.bigIdeas.map((b, n) => (
-            <li key={b} className="flex gap-3 text-sm"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white" style={{ background: accent }}>{n + 1}</span><span className="pt-0.5">{b}</span></li>
+            <li key={b} className="flex gap-3 text-sm"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white" style={{ background: `hsl(${t.hue} 60% 34%)` }}>{n + 1}</span><span className="pt-0.5">{b}</span></li>
           ))}
         </ol>
       </Card>
