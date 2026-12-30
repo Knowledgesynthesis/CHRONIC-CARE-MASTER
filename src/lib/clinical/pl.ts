@@ -216,13 +216,14 @@ export function visit(a: Agenda, put: Record<string, Slot | undefined>) {
 /* ───────── 2a. steps, minutes, sitting ───────── */
 export const PALUCH: [number, number, number, number][] = [[3553, 1, 1, 1], [5801, 0.6, 0.51, 0.71], [7842, 0.55, 0.49, 0.62], [10901, 0.47, 0.39, 0.57]];
 export type AgeBand = 'all' | 'young' | 'old';
-const REF: Record<AgeBand, number> = { all: 3553, young: 5000, old: 3000 }; const FLOOR = 0.48;
-const RATE: Record<AgeBand, number> = { all: 0.00065, young: 0.00075, old: 0.00075 };
-/** Teaching curve through the published points: relative risk of death against the reference step count of that age band. */
-export function stepRisk(steps: number, band: AgeBand) { return FLOOR + (1 - FLOOR) * Math.exp(-RATE[band] * (clamp(steps, 0, 20000) - REF[band])); }
+const REF: Record<AgeBand, number> = { all: 3553, young: 5000, old: 3000 }; const MID: Record<AgeBand, number> = { all: 4800, young: 5900, old: 4300 };
+const rawRisk = (steps: number, band: AgeBand) => 0.47 + 0.63 / (1 + (clamp(steps, 0, 20000) / MID[band]) ** 5);
+/** Teaching curve near the published quartiles (Paluch 2022) and the 2,000 against 7,000 step comparison (Ding 2025).
+ *  Relative risk of death against the lowest group of that age band. */
+export const stepRisk = (steps: number, band: AgeBand) => rawRisk(steps, band) / rawRisk(REF[band], band);
 /** Percent lower risk when steps go from a to b. */
 export const stepGain = (a: number, b: number, band: AgeBand) => 100 * (1 - stepRisk(b, band) / stepRisk(a, band));
-export const FLAT: Record<AgeBand, [number, number]> = { all: [7000, 9000], young: [8000, 10000], old: [6000, 8000] };
+export const FLAT: Record<AgeBand, [number, number]> = { all: [5000, 7000], young: [8000, 10000], old: [6000, 8000] };
 export const metMin = (met: number, minutes: number) => met * minutes;
 /** Minutes that count as moderate: one vigorous minute is worth two. */
 export const modEq = (moderate: number, vigorous: number) => moderate + 2 * vigorous;
@@ -382,5 +383,6 @@ export const TESTS: SelfTest[] = [
   ['pl habit: 95% of the plateau at day 66', autoAt(66), 0.9502, 0.001],
   ['pl confidence 7 goes', goRule(7) ? 1 : 0, 1, 0], ['pl confidence 6 waits', goRule(6) ? 1 : 0, 0, 0],
   ['pl water for 4 people, 7 days', water(4, 7), 28, 0],
-  ['pl steps 7,842 near 0.55', stepRisk(7842, 'all'), 0.512, 0.01],
+  ['pl steps 7,842 near the published 0.55', stepRisk(7842, 'all'), 0.55, 0.03],
+  ['pl steps 7,000 against 2,000 near the published 0.53', stepRisk(7000, 'all') / stepRisk(2000, 'all'), 0.53, 0.04],
 ];

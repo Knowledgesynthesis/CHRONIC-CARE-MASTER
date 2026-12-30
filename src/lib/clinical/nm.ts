@@ -90,7 +90,7 @@ const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.le
 /** Seven days by four boxes. Blood pressure: two morning, two evening readings (systolic). Peak flow: morning and evening over two weeks. */
 export function homeLog(seed: number): Log {
   const R = rng(seed * 11 + 7), N = normals(seed * 11 + 8); const kind = R() < 0.62 ? 'bp' : 'pef';
-  const flaw = pick(R, ['fine', 'round', 'gaps', 'copied', 'other', 'fine'] as Flaw[]);
+  const flaw = pick(R, (kind === 'bp' ? ['fine', 'round', 'gaps', 'copied', 'other', 'fine'] : ['fine', 'gaps', 'gaps', 'copied', 'other', 'fine']) as Flaw[]);
   const base = kind === 'bp' ? 122 + Math.round(R() * 32) : 210 + Math.round(R() * 100); const sd = kind === 'bp' ? 6 : 14;
   const who = kind === 'bp' ? pick(R, ['Denise, 58, on two pressure medicines', 'Tyrell, 16, kidney disease', 'Mr. Alvarez, 71, new diagnosis', 'June, 49, checking a clinic reading of 148']) : pick(R, ['Mia, 9, asthma, peak flow', 'Jonah, 12, asthma, peak flow']);
   const otherRows = [1 + Math.floor(R() * 2), 4 + Math.floor(R() * 2)]; const pulse = Array.from({ length: 7 }, () => Math.round(70 + N() * 3));
@@ -141,8 +141,8 @@ export const BENEFITS: Benefit[] = [
   { id: 'statin', name: 'Statin', what: 'no heart disease yet: one heart attack, stroke or similar event spared', per: '1 in 100', t: 2.5, lo: 1.7, hi: 3.4, src: 'nm-ttb-statin', hue: 212, now: 'One more daily tablet, and muscle symptoms in some people.' },
   { id: 'bp', name: 'Tighter pressure goal', what: 'one major heart or brain event spared', per: '1 in 100', t: 34.4 / 12, lo: 22.7 / 12, hi: 59.8 / 12, src: 'nm-ttb-bp', hue: 350, now: 'Dizziness on standing, more tablets, more blood tests.' },
   { id: 'a1c', name: 'Tight glucose', what: 'fewer eye, kidney and nerve complications', per: 'first effect', t: 8, lo: 8, hi: 8, src: 'nm-ttb-a1c', hue: 32, now: 'Low glucose from week 1 if the drugs are insulin or a sulfonylurea.' },
-  { id: 'colon', name: 'Stool blood screening', what: 'one death from bowel cancer spared', per: '1 in 1,000', t: 10.3, lo: 6, hi: 16.4, src: 'nm-ttb-screen', hue: 150, now: 'False alarms, colonoscopy and its complications.' },
-  { id: 'breast', name: 'Mammogram screening', what: 'one death from breast cancer spared', per: '1 in 1,000', t: 10.7, lo: 4.4, hi: 21.6, src: 'nm-ttb-screen', only: 'f', hue: 325, now: 'False alarms, biopsies, and cancers treated that would never have hurt.' },
+  { id: 'colon', name: 'Stool blood test', what: 'one death from bowel cancer spared', per: '1 in 1,000', t: 10.3, lo: 6, hi: 16.4, src: 'nm-ttb-screen', hue: 150, now: 'False alarms, colonoscopy and its complications.' },
+  { id: 'breast', name: 'Mammogram', what: 'one death from breast cancer spared', per: '1 in 1,000', t: 10.7, lo: 4.4, hi: 21.6, src: 'nm-ttb-screen', only: 'f', hue: 325, now: 'False alarms, biopsies, and cancers treated that would never have hurt.' },
 ];
 export type Worth = 'yes' | 'talk' | 'no';
 /** Likely to live long enough: half or more alive at the late edge = yes; under half alive at the middle estimate = no. */

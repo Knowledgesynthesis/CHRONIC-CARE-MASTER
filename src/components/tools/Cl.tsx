@@ -92,7 +92,7 @@ function RunChart() {
   const mean = (a: number[]) => Math.round(a.reduce((x, y) => x + y, 0) / Math.max(1, a.length)); const b = mean(c.v.slice(0, 12)), a = mean(c.v.slice(12));
   const why = { shift: `${r.run.length} points in a row on one side of the baseline median. Chance alone rarely does that.`, trend: `${r.trend.length} points in a row all moving the same way.`, point: 'One month is far from all the others, and the rest did not move. Ask what happened that month: a data fault, a health fair, a flu wave.', noise: `Longest run ${r.run.length}, longest climb or fall ${r.trend.length}. The mean moved from ${b} to ${a}, but so would a chart where nobody changed anything.` }[r.signal];
   return (
-    <Frame id="run-chart" title="Did the change work?" sub="Endless generated clinics, 24 months each. The change came in after month 12. Read the dots in order, not two averages." src={['cl-perla', 'cl-runrules', 'cl-anhoj']}>
+    <Frame id="run-chart" title="Did the change work?" sub="Endless generated clinics, 24 months each. The change came in after month 12. Read the dots in order, not two averages." src={['cl-runrules', 'cl-anhoj']}>
       <p className="mb-2 text-sm"><strong>{c.aim.what}.</strong> The change: {c.aim.change}.</p>
       <Plot h={220} x={[0.5, 24.5]} y={[0, 100]} xLabel="Month" yLabel="Percent" xTicks={[1, 6, 12, 18, 24]} yTicks={[0, 20, 40, 60, 80, 100]} title={`Run chart of 24 months: ${c.aim.what}`}>
         {(sx, sy) => (
@@ -239,7 +239,7 @@ function FirstMonth() {
 function VideoOrVisit() {
   const q = useQuiz<Channel>(2); const a = askOf(q.seed); const show = !!q.guess; const W = 360, L = 118, cw = (W - L - 6) / 4;
   return (
-    <Frame id="video-or-visit" title="Message, video, clinic or emergency" sub="Name what the problem needs. The right channel is the lightest one that can do all of it." src={['cl-chow', 'cl-flstat', 'cl-mosquera']}>
+    <Frame id="video-or-visit" title="Message, video, clinic or emergency" sub="Name what the problem needs. The right channel is the lightest one that can do all of it." src={['cl-greer', 'cl-flstat', 'cl-mosquera']}>
       <p className="mb-3 min-h-[3rem] text-sm font-medium">{a.text}</p>
       <Guess q={q} right={a.right} ask="Where does this belong?" options={CHANNELS.map((c) => ({ v: c.k, l: c.l }))} />
       <svg viewBox={`0 0 ${W} 190`} className="mt-3 h-auto w-full" role="img" aria-label="What each channel can do"><title>What each channel can do</title>
@@ -262,9 +262,9 @@ function AlarmLimits() {
     <Frame id="alarm-limits" title="Set the alarm" sub="100 people with heart failure weigh in every morning for 60 days; 10 of them decompensate. A teaching model of day-to-day scale noise (about 1 to 2 lb) and real fluid gain (5 to 10 lb over 1 to 2 weeks)." src={['cl-telehf', 'cl-timhf2']}>
       <svg viewBox="0 0 360 216" className="h-auto w-full" role="img" aria-label="Every alert over 60 days, one row per person"><title>{`${r.marks.length} alerts in 60 days, ${r.caught} of ${r.events} events caught early`}</title>
         <rect x={24} y={6} width={330} height={192} fill="currentColor" fillOpacity={0.04} />
-        {ps.filter((p) => p.event >= 0).map((p) => <g key={p.id}><line x1={sx(Math.max(0, p.event - 12))} x2={sx(p.event)} y1={sy(p.id)} y2={sy(p.id)} stroke="hsl(350 72% 50%)" strokeOpacity={0.4} strokeWidth={3} /><path d={`M${sx(p.event) - 3.5},${sy(p.id) - 3.5}l7,7m0,-7l-7,7`} stroke="hsl(350 72% 50%)" strokeWidth={2} /></g>)}
+        {ps.filter((p) => p.event >= 0).map((p) => <g key={p.id}><line x1={sx(Math.max(0, p.event - 12))} x2={sx(p.event)} y1={sy(p.id)} y2={sy(p.id)} stroke="hsl(350 72% 50%)" strokeOpacity={0.4} strokeWidth={3} /><path d={`M${(sx(p.event) - 3.5).toFixed(1)},${(sy(p.id) - 3.5).toFixed(1)}L${(sx(p.event) + 3.5).toFixed(1)},${(sy(p.id) + 3.5).toFixed(1)}M${(sx(p.event) + 3.5).toFixed(1)},${(sy(p.id) - 3.5).toFixed(1)}L${(sx(p.event) - 3.5).toFixed(1)},${(sy(p.id) + 3.5).toFixed(1)}`} stroke="hsl(350 72% 50%)" strokeWidth={2} /></g>)}
         {r.marks.map((m) => <circle key={`${m.id}-${m.d}`} cx={sx(m.d)} cy={sy(m.id)} r={m.real ? 2.4 : 1.3} fill={m.real ? 'hsl(150 65% 40%)' : 'currentColor'} fillOpacity={m.real ? 1 : 0.55} />)}
-        <text x={12} y={102} textAnchor="middle" fontSize={10} fill="currentColor" transform="rotate(-90 12 102)">100 people</text>{[1, 20, 40, 60].map((d) => <text key={d} x={sx(d - 1)} y={211} textAnchor="middle" fontSize={10} fill="currentColor">{d === 1 ? 'day 1' : d}</text>)}
+        <text x={12} y={102} textAnchor="middle" fontSize={10} fill="currentColor" transform="rotate(-90 12 102)">100 people</text>{[1, 20, 40, 60].map((d) => <text key={d} x={sx(d - 1)} y={211} textAnchor={d === 60 ? 'end' : 'middle'} fontSize={10} fill="currentColor">{d === 1 ? 'day 1' : d}</text>)}
       </svg>
       <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground"><span>Gray dots: false alarms</span><Dot hue={150} label="true early alarm" /><span>Red line and cross: fluid building, then hospital</span></div>
       <div className="my-3 grid gap-3 sm:grid-cols-2">
