@@ -19,6 +19,7 @@ const sources: Source[] = [
   S('aap-refer', 'AAP obesity guideline 2023: treatment recommendations (Guideline Central)', 2023, 'https://guidelinecentral.com/guideline/2387442', 'summary of the guideline'),
   S('aap-full', 'Hampl SE and others. Clinical practice guideline for the evaluation and treatment of children and adolescents with obesity. Pediatrics 2023', 2023, 'https://renaissance.stonybrookmedicine.edu/system/files/Obesity%20guidelines%202023.pdf'),
   S('cdc-bmi', 'CDC. Child and teen BMI categories', 2024, 'https://cdc.gov/bmi/child-teen-calculator/bmi-categories.html'),
+  S('ema-95', 'European Medicines Agency. Wegovy product information: table of CDC 95th percentile BMI by age and sex, 12 to 17.5 years', 2026, 'https://www.ema.europa.eu/documents/product-information/wegovy-epar-product-information_de.pdf'),
   S('cdc-85', 'CDC. BMI-for-age training: worked examples', 2005, 'https://stacks.cdc.gov/view/cdc/141887/cdc_141887_DS1.pdf'),
   S('uspstf', 'US Preventive Services Task Force. High body mass index in children and adolescents: interventions. 2024', 2024, 'https://uspstf.ahrq.gov/uspstf/index.php/recommendation/obesity-in-children-and-adolescents-screening'),
   S('stepteens', 'Weghuber D and others. Once-weekly semaglutide in adolescents with obesity (STEP TEENS). N Engl J Med 2022', 2022, 'https://doi.org/10.1056/NEJMoa2208601', 'abstract only'),
@@ -542,7 +543,7 @@ export const DOMAIN: Domain = {
   flashcards: [...weightC, ...adhdC, ...foodC, ...growthC],
   cases: [...weightK, ...adhdK, ...foodK, ...growthK],
   notConfirmed: [
-    'The CDC 85th and 95th percentile BMI values behind the BMI map were typed from the published CDC charts. The CDC data file could not be opened; two worked examples from CDC pages fit the table.',
+    'BMI map: the CDC 95th percentile values from 12 to 17 years match the table in the European Wegovy product information. The values from 2 to 11 years, and all of the 85th percentile, could not be read in a CDC table. They fit two worked examples from CDC pages and may be off by a few tenths. Use the CDC calculator for a real child.',
     'STEP TEENS, SCALE Kids, the 2025 heart and pressure meta-analysis of ADHD drugs, the obesity tracking review, the fatal food anaphylaxis review and the height reliability study were read as abstracts.',
     'The 2026 tirzepatide trial in teens, the two OUtMATCH stages, the fall of peanut allergy in US records and the end of Palforzia come from news pages of the NIH, a hospital and trade press, not from the papers.',
     'The key actions of the AAP obesity guideline were read in the AAP flow chart, a state chapter summary and a hosted copy of the text.',

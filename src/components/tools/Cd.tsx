@@ -70,7 +70,7 @@ function BmiMap() {
   const lines: { f: (a: number) => number; l: string; hue: number }[] = [{ f: (a) => p85(k.sex, a), l: '85th', hue: 48 }, { f: (a) => p95(k.sex, a), l: '95th', hue: 32 }, { f: cut(1.2, 35), l: '120%', hue: 14 }, { f: cut(1.4, 40), l: '140%', hue: 345 }];
   const set = (x: Partial<typeof k>) => setK((o) => ({ ...o, ...x }));
   return (
-    <Frame id="bmi-map" title="Where does this child stand?" sub="US cut-offs by age and sex. The dashed line plays three years forward: the child grows along the same height channel and gains the weight you set. A teaching model." src={['cd-aap-flow', 'cd-cdc-bmi', 'cd-cdc-85', 'cd-aap-key']}>
+    <Frame id="bmi-map" title="Where does this child stand?" sub="US cut-offs by age and sex. The dashed line plays three years forward: the child grows along the same height channel and gains the weight you set. A teaching model." src={['cd-ema-95', 'cd-aap-flow', 'cd-cdc-bmi', 'cd-cdc-85', 'cd-aap-key']}>
       <Presets items={KIDS} onPick={setK} />
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="min-w-0">

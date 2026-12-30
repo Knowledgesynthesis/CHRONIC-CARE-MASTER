@@ -1,26 +1,20 @@
-# Emergency Master
+# Chronic Care Master
 
-Emergency medicine for children and adults, built for residents, students, nurses, paramedics, and pediatric, family, internal and emergency physicians. Every threshold, dose, score, time window and trial result was checked in December 2026 against the guideline, label or paper it comes from, and every fact on the site links to its source.
+Long-term illness in children and adults, for residents, students, nurses, pharmacists, and pediatric, family and internal medicine physicians. Every threshold, dose, score, interval and trial result was checked in December 2026 against the guideline, label or paper it comes from, and every fact on the site links to its source.
 
-Live: https://emergency-master.vercel.app
+Live: https://chronic-care-master.vercel.app
 
 ## What is in it
 
-73 topics in 11 groups, 229 interactive tools, 507 board-style questions, 147 branching cases, 725 flashcards, and a simulated shift, over 1,100 sources.
+75 topics in 11 groups, 236 interactive tools, 524 board-style questions, 150 branching cases, 745 flashcards, over 1,000 sources, and a ten-year patient simulator.
 
-- **The first minutes**: triage, vital signs by age, the sick child, cardiac arrest, shock, oxygen, anaphylaxis, and when a test helps.
-- **Chest, breath and rhythm**: six killers in chest pain, generated 12-lead ECGs, troponin pathways, aorta, asthma, pneumonia, collapsed lung, slow rhythms, fainting.
-- **Head, brain and nerves**: headache, dizziness with moving eyes, stroke, seizures, coma, weakness, back pain with red flags.
-- **Belly, pelvis and pregnancy**: belly pain by place and age, appendix and gallbladder, bleeding, dead or blocked bowel, stones, torsion, early and late pregnancy.
-- **Fever and sepsis**: the first 90 days of life, the febrile child, sepsis against the 2026 guideline, meningitis.
-- **Sugar, salts and hormones**: DKA by the 2024 rules, low glucose, adrenal and thyroid crises, potassium, sodium, the anion gap.
-- **Injury**: the first survey, bleeding, torso, head, neck, generated fracture films, wounds, numbing, bites and rabies, pain relief.
-- **Environment**: heat, cold, water, altitude, venom, smoke and carbon monoxide.
-- **Eyes, ears, nose, throat and teeth**, and **children**: croup to bronchiolitis, vomiting, limp, crying and BRUE, child protection.
-- **The craft of the department**: bedside ultrasound, agitation and capacity, handoff and a safe way home.
-- **One shift**: eight patients, four hours, one doctor. Time moves only when you act.
+**Part 1, the six diseases**: diabetes, high blood pressure, heart failure, asthma, COPD, depression and anxiety, each from diagnosis to long-term treatment, with the children's version of each.
 
-All monitors, tracings, radiographs, CTs and ultrasound pictures are original drawings generated in the browser. No patient image is used.
+**Part 2, the years after the diagnosis**: reading trends and home numbers, targets, taking medicines and stopping them, several conditions at once, later life, children who grow up with a condition, school, the move to adult care, and the clinic as a system.
+
+**Ten years with one patient** (`/years`): eight people, 20 minutes a visit. You choose what to check, start, stop and ask, and when to see them again. The end compares your ten years with slow, usual care and with a careful plan, on the same luck and on 100 other lives.
+
+All curves, tracings, growth charts and drawings are generated in the browser.
 
 ## Running it
 
@@ -30,18 +24,18 @@ npm run dev      # http://localhost:5173
 npm run build    # type check, content check, then build
 ```
 
-`npm run check` runs the content integrity check on its own: every fact, question and case carries a known source, no answer index is out of range, every tool key is placed on a topic, and every clinical formula reproduces its hand-worked value. The build fails if any of that is wrong.
+`npm run check` runs the content check on its own: every fact, question and case carries a known source, no answer index is out of range, every tool is placed on a topic, every formula reproduces its hand-worked value, and in the simulator a careful plan beats slow care. The build fails if any of that is wrong.
 
-## How the content is organised
+## How the content is organized
 
 ```
 src/content/domains/*.ts    facts, questions, flashcards, cases and sources, by subject
-src/content/notes/*.md      your own text for the Intubation, Sedation, Fast heart rhythms and Poisoning pages
+src/content/notes/*.md      your own text for the three blood pressure link pages
 src/components/tools/*.tsx  the interactive tools, keyed by the ids topics refer to
-src/components/ed/*.tsx     generated monitor, ECG, radiograph, head CT and ultrasound
+src/components/care/*.tsx   trend charts, year ring, timeline, crowd, growth charts
 src/lib/clinical/*.ts       the pure functions behind the tools, each with self-tests
-src/sim/*.ts                the simulated shift: patients and engine
-scripts/check-content.ts    the integrity check run before every build
+src/sim/*.ts                the ten-year simulator: engine, five adults, three children
+scripts/check-content.ts    the check run before every build
 ```
 
 Progress is kept in the browser only. The site works offline after the first visit.

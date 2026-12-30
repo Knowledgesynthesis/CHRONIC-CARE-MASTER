@@ -5,41 +5,38 @@ import { useProgress } from '@/store/progress';
 
 interface F { name: string; formula: string; example: string; note?: string }
 const GROUPS: { title: string; src: string[]; items: F[] }[] = [
-  { title: 'Pressure, pulse and shock', src: ['tr-pals', 'tr-sipa', 'rs-sscped', 'tm-btf'], items: [
-    { name: 'Lowest systolic by age', formula: '70 + 2 x age in years, from 1 to 10 years', example: 'Age 6: 82 mmHg', note: 'Newborn 60, 1 to 12 months 70, over 10 years 90. Under the line a child is late in shock.' },
-    { name: 'Mean arterial pressure', formula: '(systolic + 2 x diastolic) / 3', example: '90/50: 63 mmHg' },
-    { name: 'Shock index', formula: 'pulse / systolic pressure', example: '118 / 96 = 1.23', note: 'Over 0.9 warns in adults. Children: over 1.22 at 4 to 6 years, 1.0 at 7 to 12, 0.9 at 13 to 16.' },
-    { name: 'Cerebral perfusion pressure', formula: 'mean arterial pressure - intracranial pressure', example: '80 - 25 = 55 mmHg' },
+  { title: 'Sugar and insulin', src: ['dg-adag', 'dg-gmi', 'dg-ispad-insulin', 'dt-titrate'], items: [
+    { name: 'Average glucose from A1c', formula: '28.7 x A1c - 46.7', example: 'A1c 8%: 183 mg/dL (10.2 mmol/L)' },
+    { name: 'GMI from a sensor', formula: '3.31 + 0.02392 x mean glucose in mg/dL', example: 'Mean 150: 6.9%', note: 'It differs from the lab A1c by 0.5 or more in 28 of 100 people.' },
+    { name: 'Carb ratio', formula: '500 / total daily dose = grams for 1 unit', example: '40 units a day: 12.5 g', note: 'Under 6 years use 330 or 250.' },
+    { name: 'Correction factor', formula: '1,800 / total daily dose = fall in mg/dL for 1 unit', example: '40 units a day: 45 mg/dL', note: 'In mmol/L use 100. With marked insulin resistance use 1,500.' },
+    { name: 'First basal dose in type 2', formula: '10 units, or 0.1 to 0.2 unit/kg once a day', example: '90 kg: 9 to 18 units' },
   ] },
-  { title: 'Doses you give before you look them up', src: ['rs-wao', 'mt-saem', 'pd-croup-aafp', 'tm-txachild', 'hd-tnk'], items: [
-    { name: 'Epinephrine in anaphylaxis', formula: '0.01 mg/kg into the outer thigh, 1 mg/mL; 0.3 mg at most in a child, 0.5 mg in an adult', example: '18 kg: 0.18 mg = 0.18 mL' },
-    { name: 'Glucose for a child', formula: '0.25 to 0.5 g/kg = 2.5 to 5 mL/kg of 10% dextrose', example: '10 kg: 25 to 50 mL' },
-    { name: 'Croup', formula: 'dexamethasone 0.6 mg/kg by mouth, 12 mg at most', example: '12 kg: 7.2 mg' },
-    { name: 'Tranexamic acid, child', formula: '15 mg/kg over 10 minutes, 1 g at most, within 3 hours of the injury', example: '20 kg: 300 mg', note: 'Adult 1 g over 10 minutes, then 1 g over 8 hours.' },
-    { name: 'Tenecteplase in stroke', formula: 'about 0.25 mg/kg by weight band, 25 mg at most, one push', example: '82 kg: 22.5 mg = 4.5 mL', note: 'The heart attack dose is about twice as high.' },
+  { title: 'Kidneys', src: ['ol-ckdepi', 'ol-child-gfr', 'ol-kfre'], items: [
+    { name: 'eGFR, adult (CKD-EPI 2021)', formula: '142 x min(Cr/k, 1)^a x max(Cr/k, 1)^-1.2 x 0.9938^age (x 1.012 in women)', example: 'Man, 60, creatinine 1.4: 58', note: 'k is 0.7 in women and 0.9 in men. a is -0.241 in women and -0.302 in men.' },
+    { name: 'eGFR, child (bedside Schwartz)', formula: '0.413 x height in cm / creatinine', example: '120 cm, creatinine 0.5: 99' },
   ] },
-  { title: 'Drips, needles and immune globulin', src: ['rs-cmn', 'wd-lido', 'wd-hrig', 'pd-cdc-ors'], items: [
-    { name: 'Infusion rate', formula: 'mL/h = dose (mcg/kg/min) x weight x 60 / concentration (mcg/mL)', example: 'Epinephrine 0.05 mcg/kg/min, 20 kg, 4 mcg/mL: 15 mL/h' },
-    { name: 'Lidocaine', formula: 'mL allowed = weight x mg/kg limit / (10 x percent)', example: '20 kg child, 1% plain at 4.5 mg/kg: 9 mL', note: 'With epinephrine 7 mg/kg. Ceilings 300 and 500 mg. Under 6 months cut by 30%.' },
-    { name: 'Rabies immune globulin', formula: '20 IU/kg / IU per mL on the vial (150 or 300)', example: '20 kg: 400 IU = 1.3 mL of the 300 strength' },
-    { name: 'Oral rehydration', formula: '50 to 100 mL/kg over 2 to 4 hours, starting with 5 mL every 5 minutes', example: '10 kg: 500 to 1,000 mL' },
+  { title: 'Is the change real?', src: ['nm-westgard', 'nm-creat', 'nm-steady'], items: [
+    { name: 'Smallest real change (RCV)', formula: '2.77 x root(lab CV squared + person CV squared), in percent', example: 'Creatinine, lab 1.1% and person 4.4%: 12.6%', note: 'Within it, two results of an unchanged person differ by chance 95 times in 100.' },
+    { name: 'Steady state', formula: 'share reached = 1 - 0.5 ^ (time / half-life)', example: '5 half-lives: 97%', note: 'Take the blood level after that, not before.' },
+    { name: 'How many must be treated', formula: '100 / (percent without - percent with treatment)', example: '10% against 8%: 50 people' },
   ] },
-  { title: 'Sugar, salts and acid', src: ['mt-ada24', 'mt-winter', 'mt-delta', 'mt-osm', 'mt-afpna'], items: [
-    { name: 'Corrected sodium', formula: 'sodium + 1.6 x (glucose - 100) / 100', example: '128 at glucose 600: 136 mEq/L' },
-    { name: 'Effective osmolality', formula: '2 x sodium + glucose / 18', example: '136 and 600: 305 mOsm/kg', note: 'Over 300 is one of the HHS criteria since the 2024 report.' },
-    { name: 'Anion gap', formula: 'sodium - chloride - bicarbonate', example: '138 - 98 - 10 = 30', note: 'Modern machines: normal 3 to 9. Add 2.5 for each 1 g/dL the albumin is under 4.' },
-    { name: 'Winter', formula: 'expected pCO2 = 1.5 x bicarbonate + 8, plus or minus 2', example: 'Bicarbonate 10: 23 mmHg' },
-    { name: 'Free water deficit', formula: 'body water x (sodium / 140 - 1), body water 0.6 x weight in men and children', example: '10 kg child at 160: 0.86 L' },
+  { title: 'Growing up', src: ['cd-cdc-bmi', 'cd-stadio', 'tr-corr', 'aa-camp'], items: [
+    { name: 'BMI', formula: 'kg / (m x m)', example: '45 kg, 1.40 m: 23.0' },
+    { name: 'Severe obesity in a child', formula: '100 x BMI / 95th percentile for age and sex', example: 'Boy, 12, BMI 30 against 24.2: 124%, class 2', note: 'Class 2 from 120% or BMI 35, class 3 from 140% or BMI 40, whichever is lower.' },
+    { name: 'Family height', formula: '(father + mother + 13 cm for a boy, - 13 cm for a girl) / 2', example: '178 and 165 cm, girl: 165 cm', note: 'Most children end within 10 cm of it.' },
+    { name: 'Growth speed', formula: '(height now - height before) / years between', example: '2.4 cm in 6 months: 4.8 cm a year', note: 'Measure at least 6 months apart. Under 5 cm a year from 5 to puberty needs a look.' },
+    { name: 'Corrected age', formula: 'age - (40 - weeks at birth)', example: '6 months old, born at 28 weeks: about 3 months', note: 'For growth and milestones in the first 2 years, never for vaccines.' },
   ] },
-  { title: 'Reading a scan and a tube', src: ['hd-abc2', 'cr-bladder', 'fv-tapwbc', 'ev-acepco'], items: [
-    { name: 'Volume of a brain bleed', formula: 'A x B x C / 2 in cm', example: '4 x 3 x 3 cm: 18 mL' },
-    { name: 'Bladder volume', formula: 'width x depth x height x 0.52', example: '10 x 8 x 9 cm: 374 mL', note: 'Measured bladders fit 0.72 better: the simple formula reads low.' },
-    { name: 'Bloody spinal tap', formula: 'white cells - red cells / 500 to 1,000 (877 in infants)', example: '40 white, 20,000 red: 20 to 0 left', note: 'The correction lowers sensitivity. When in doubt, treat.' },
-    { name: 'Carbon monoxide washout', formula: 'level x 0.5 ^ (minutes / half-life)', example: '24% after 170 minutes on a tight mask (half-life 85): 6%' },
+  { title: 'Smoke, sleep and mood', src: ['ca-lungca', 'ax-spiel', 'ax-cafpk', 'md-mcid'], items: [
+    { name: 'Pack-years', formula: 'packs a day x years smoked', example: '1.5 packs for 20 years: 30' },
+    { name: 'Sleep efficiency', formula: '100 x time asleep / time in bed', example: '5.5 of 8.5 hours: 65%', note: '85% or more is usual in good sleepers.' },
+    { name: 'Caffeine left', formula: 'dose x 0.5 ^ (hours / half-life)', example: '200 mg at 2 pm, half-life 5 hours: 50 mg at midnight', note: 'Late in pregnancy the half-life is about 10 hours or more.' },
+    { name: 'PHQ-9 over time', formula: '5 points: real change. Half: response. Under 5: remission', example: '18 to 8: response, not yet remission' },
   ] },
 ];
 
-const CALCS: string[] = ['vitals-by-age', 'kid-weight', 'news2-lab', 'pressor-drip', 'epi-clock', 'heart-score', 'troponin-path', 'add-rs', 'pram-score', 'asthma-doses', 'cap-site', 'csrs', 'nihss-lab', 'lytic-window', 'ich-care', 'migraine-doses', 'gcs-lab', 'append-score', 'gbs-lab', 'stone-score', 'twist-score', 'hcg-48', 'infant-doses', 'phoenix-lab', 'antipyretic-dose', 'mening-doses', 'child-dka-fluids', 'sugar-fix', 'k-replete', 'free-water', 'reversal-table', 'pecarn-head', 'local-max', 'tetanus-table', 'bite-antibiotic', 'opioid-math', 'strep-path', 'croup-dose', 'rehydrate', 'hip-rule', 'bladder-volume'];
+const CALCS: string[] = ['a1c-translate', 'goal-setter', 'egfr-dose', 'bolus-math', 'child-dose', 'glucagon-pick', 'child-bp', 'stage-map', 'h2fpef', 'neck-vein', 'target-dose', 'child-hf-dose', 'track-picker', 'ics-dose', 'biologic-match', 'gold-grid', 'bode', 'oxygen-criteria', 'cabin-altitude', 'copd-shots', 'pack-years', 'phq-reader', 'gad-reader', 'screen-math', 'anx-dose', 'sleep-window', 'caffeine-clock', 'change-or-chance', 'how-many', 'steady-state', 'monitor-ring', 'drift-dose', 'steroid-stress', 'ckd-grid', 'kfre', 'hydroxy-steps', 'enzyme-dose', 'bmi-map', 'epi-device', 'velocity', 'parent-target', 'corrected-age', 'hip-watch', 'lace', 'cost-coach'];
 
 export default function Formulas() {
   const visit = useProgress((s) => s.visit);
@@ -48,7 +45,7 @@ export default function Formulas() {
     <div className="mx-auto max-w-4xl space-y-6">
       <div>
         <h1 className="text-2xl font-bold">Formulas</h1>
-        <p className="mt-1 text-muted-foreground">The arithmetic of a shift, each with a worked example. The calculators from across the site are collected at the bottom.</p>
+        <p className="mt-1 text-muted-foreground">The arithmetic of long-term care, each line with a worked example. The calculators from across the site are collected at the bottom.</p>
       </div>
       {GROUPS.map((g) => (
         <section key={g.title}>

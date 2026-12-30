@@ -6,8 +6,11 @@ import { TOPICS, PILLARS } from '@/content/topics';
 import { QUESTIONS } from '@/content/questions';
 import { CASES } from '@/content/cases';
 import { FLASHCARDS } from '@/content/flashcards';
-import { NOTES } from '@/content/notes';
+
 import * as M from '@/lib/clinical';
+import { begin, many, mean, play, TESTS as SIM } from '@/sim/years';
+import { PATIENTS } from '@/sim/patients';
+import { ELSEWHERE, NOTES } from '@/content/notes';
 
 const errs: string[] = [];
 const fail = (m: string) => errs.push(m);
@@ -93,6 +96,20 @@ const unused = SOURCES.filter((s) => !used.has(s.id)).map((s) => s.id);
 const near = (name: string, got: number, want: number, tol: number) => { if (!(Math.abs(got - want) <= tol)) fail(`${name}: got ${got}, want ${want}`); };
 for (const [name, got, want, tol] of M.SELF_TESTS) near(name, got, want, tol);
 if (M.SELF_TESTS.length < 15) fail('fewer than 15 clinical math self-tests');
+
+for (const [name, got, want, tol] of SIM) near(name, got, want, tol);
+for (const k of Object.keys(ELSEWHERE)) if (!topicIds.has(k)) fail(`ELSEWHERE: unknown topic ${k}`);
+// The simulated patients: known ids everywhere, and care that makes sense (a careful plan beats slow care)
+for (const p of PATIENTS) {
+  const acts = new Set(p.acts.map((a) => a.id)); refs(`patient ${p.id}`, p.src); if (!topicIds.has(p.topic)) fail(`patient ${p.id} unknown topic`);
+  if (acts.size !== p.acts.length) fail(`patient ${p.id}: act listed twice`);
+  for (const x of [...p.due.map((d) => d.act), ...p.usual.map((q) => q[1]), ...(p.start.on ?? [])]) if (!acts.has(x)) fail(`patient ${p.id}: unknown act ${x}`);
+  const good = play(p, 5, 'careful');
+  for (const s of [begin(p, 5), good, play(p, 5, 'usual')]) for (const l of p.lessons(s)) { refs(`patient ${p.id} lesson`, l.src); if (!topicIds.has(l.topic)) fail(`patient ${p.id}: unknown topic ${l.topic}`); }
+  if (p.lessons(good).some((l) => !l.ok)) fail(`patient ${p.id}: the careful plan misses a lesson`);
+  for (const k of good.ev) if (!p.events[k.key]) fail(`patient ${p.id}: event ${k.key} has no name`);
+  const m = many(p, 5, []); if (!(mean(m.careful) < 0.7 * mean(m.usual) && mean(m.usual) < mean(m.mine))) fail(`patient ${p.id}: careful ${mean(m.careful)}, usual ${mean(m.usual)}, nothing ${mean(m.mine)}`);
+}
 
 if (errs.length) {
   console.error(`Content check failed (${errs.length}):\n- ${errs.join('\n- ')}`);

@@ -23,4 +23,9 @@ export const NOTES: Note[] = [
 
 /** Where a subject this site leaves out is covered, shown on the topic it belongs to and on the Sources page. */
 export const ELSEWHERE: Record<string, { text: string; links: NoteLink[] }> = {
+  'dm-complications': { text: 'Treating ketoacidosis and the hyperosmolar state:', links: [{ label: 'Emergency Master', url: 'https://emergency-master.vercel.app/learn/dka-hhs' }] },
+  'asthma-attacks': { text: 'Severe attacks in the emergency department, minute by minute:', links: [{ label: 'Emergency Master', url: 'https://emergency-master.vercel.app/learn/asthma-copd' }] },
+  'food-allergy': { text: 'Treating anaphylaxis:', links: [{ label: 'Emergency Master', url: 'https://emergency-master.vercel.app/learn/anaphylaxis' }] },
+  'hf-mechanism': { text: 'Valves, heart tracings and heart failure from the inside:', links: [{ label: 'Cardio Master', url: 'https://cardio-master.vercel.app' }] },
+  'copd-diagnosis': { text: 'Reading spirometry, flow loops and lung volumes in depth:', links: [{ label: 'Pulmonologic Master', url: 'https://pulmonologic-master.vercel.app' }] },
 };

@@ -18,7 +18,7 @@ export default function Sources() {
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
         <h1 className="text-2xl font-bold">Sources and how they were checked</h1>
-        <p className="mt-1 text-muted-foreground">Definitions, scores, doses, cutoffs, time windows and trial results were checked in December 2026 against the guideline, label or paper they come from: AHA, ACC, ACEP, AAP, CDC, FDA, WHO, SCCM, IDSA, ACOG, AAFP, NICE and trauma society documents and the original trials. Some guidelines, the ATLS manual and the Red Book are closed: their numbers were confirmed in open documents that state them, and are written here in our own words. Every drawing, tracing, film and scan is generated; no patient image is copied. An asterisk marks one of the {partial} sources read only as an abstract, a summary or a secondary quote.</p>
+        <p className="mt-1 text-muted-foreground">Definitions, scores, doses, cutoffs, time windows and trial results were checked in December 2026 against the guideline, label or paper they come from: ADA, ISPAD, AHA, ACC, ESC, GINA, GOLD, KDIGO, AAP, CDC, FDA, USPSTF, WHO, NICE, APA and VA documents, drug labels and the original trials. Some guidelines are closed or could be read only in summaries: their numbers were confirmed in open documents that state them, and are written here in our own words. Every drawing, curve and tracing is generated; no patient image is copied. An asterisk marks one of the {partial} sources read only as an abstract, a summary or a secondary quote.</p>
       </div>
       <section className="rounded-2xl border border-amber-500/40 bg-amber-500/5 p-4">
         <h2 className="font-semibold">Not confirmed in full text</h2>
@@ -28,10 +28,9 @@ export default function Sources() {
         <h2 className="font-semibold">Not covered here</h2>
         <ul className="mt-2 space-y-1.5">
           {NOTES.map((n) => <li key={n.id}>{n.name}: guideline links only, on <Link to={`/learn/${n.id}`} className="font-medium text-primary hover:underline">its own page</Link>.</li>)}
-          <li>Poisoning, overdose, antidotes and withdrawal; fast heart rhythms; the rules for whom to scan for pulmonary embolism and its treatment. Automatic safety checks stopped this material while the site was written, so it was left out whole. Two of the subjects have a page with official links.</li>
-          <li>Two sets of numbers a check stopped: the trial of insulin under the skin in DKA wards, and how well an osmolal gap finds toxic alcohols.</li>
-          <li>Steps and drugs for intubation and sedation.</li>
-          <li>Several curves, odds bars and simulated patients are teaching models, not patient data. Each tool that uses one says so.</li>
+          <li>High blood pressure drugs, resistant hypertension and very high readings. An automatic safety check stopped this material while the site was written, so it was left out whole. Measuring, staging, children and home readings are here in full.</li>
+          <li>Insulin for ketoacidosis, poisoning and withdrawal, fast heart rhythms, pulmonary embolism, scoring tools for sleep apnea.</li>
+          <li>Several curves, odds bars and simulated patients are teaching models, not patient data. Each tool that uses one says so. The ten-year simulator is one of them.</li>
           {Object.values(ELSEWHERE).map((e) => <li key={e.text}>{e.text} {e.links.map((l) => <a key={l.url} href={l.url} target="_blank" rel="noreferrer" className="font-medium text-primary hover:underline">{l.label}</a>)}</li>)}
         </ul>
       </section>

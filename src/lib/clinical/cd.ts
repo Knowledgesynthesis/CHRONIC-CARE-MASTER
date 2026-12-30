@@ -17,7 +17,7 @@ const P85: Record<Sex, number[]> = {
 };
 const P95: Record<Sex, number[]> = {
   boy: [19.3, 18.2, 17.8, 17.9, 18.4, 19.1, 20.0, 21.0, 22.1, 23.2, 24.2, 25.1, 26.0, 26.8, 27.5, 28.2, 28.9, 29.7],
-  girl: [19.1, 18.3, 18.0, 18.2, 18.8, 19.6, 20.6, 21.8, 22.9, 24.1, 25.2, 26.2, 27.2, 28.1, 28.9, 29.6, 30.3, 31.0],
+  girl: [19.1, 18.3, 18.0, 18.2, 18.8, 19.6, 20.6, 21.8, 22.9, 24.1, 25.2, 26.3, 27.2, 28.1, 28.9, 29.6, 30.3, 31.0],
 };
 const at = (t: number[], age: number) => { const x = clamp(age, 2, 19) - 2; const i = Math.min(t.length - 2, Math.floor(x)); return t[i] + (t[i + 1] - t[i]) * (x - i); };
 export const p85 = (sex: Sex, age: number) => at(P85[sex], age);

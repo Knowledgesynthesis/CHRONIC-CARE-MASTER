@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useProgress } from '@/store/progress';
 import { topicMastery } from '@/lib/mastery';
-import { PILLARS, PILLAR_ORDER as ORDER, TOPICS } from '@/content/topics';
+import { PARTS, PILLARS, TOPICS } from '@/content/topics';
 import { QUESTIONS } from '@/content/questions';
 import { CASES } from '@/content/cases';
 import { NOTES } from '@/content/notes';
@@ -11,18 +11,17 @@ import { Ring } from '@/components/ui/Ring';
 import { TopicIcon } from '@/components/ui/TopicIcon';
 
 const CHANGED: string[] = [
-  "A stroke in the left brain droops the RIGHT side of the face. The old app drew it on the left, twice.",
-  "A new left bundle branch block no longer counts as a heart attack by itself. The modified Sgarbossa rule decides.",
-  "DKA has new limits since 2024: glucose from 200 mg/dL or known diabetes, ketones from 3 mmol/L. HHS starts at an effective osmolality over 300.",
-  "No hCG level rules out an ectopic pregnancy, and none is a reason to withhold the ultrasound. The old app taught a cutoff of 1,500 to 2,000.",
-  "\"Severe sepsis\" has been retired since 2016. Children have their own criteria (Phoenix, 2024), and adults a new SOFA-2 (2025).",
-  "Infant CPR: the two-finger technique is gone. Use both thumbs or the heel of one hand (AHA 2025).",
-  "Trauma starts with x: stop the bleeding you can see, then the airway (ATLS, 11th edition, 2025).",
-  "Children have their own neck rule (PECARN, 2024), so most injured necks need no CT.",
-  "One head CT raises a child's risk of a brain tumor: about one extra tumor in 1,266 scans (JAMA, November 2026).",
-  "Stroke 2026: clot removal now reaches patients with large damage on CT, up to 24 hours.",
-  "Andexanet has left the US market. For factor Xa blockers the answer is 4-factor concentrate.",
-  "All four Kocher criteria do not mean 99% septic hip. Newer cohorts found 59 to 67%.",
+  "Asthma: the world guideline (GINA) no longer treats anyone with albuterol alone. Everyone who needs treatment gets an inhaled steroid. The old app started with albuterol only.",
+  "COPD: the 2027 report puts one attack, not two, into the high-risk group, and starts group A on a LAMA. Group B gets two bronchodilators at once, not one.",
+  "Heart failure: a fluid limit under 2 liters for everyone is gone. Free drinking did as well in stable patients (FRESH-UP, 2025).",
+  "Heart failure with a low ejection fraction: four drugs, started together and raised within weeks.",
+  "Diabetes: an A1c of 8.4% needs a drug now, not after 3 months of diet. Choose it for the heart, kidney and weight, not only the sugar.",
+  "Teplizumab delays type 1 diabetes in stage 2 from age 1, and since June 2026 is used right after diagnosis at 8 to 17 years.",
+  "Sickle cell disease: hydroxyurea is offered to every child with HbSS from 9 months. Voxelotor and, in Europe, crizanlizumab have been withdrawn.",
+  "Coming off an antidepressant slowly, with therapy beside it, kept people as well as staying on it (76 trials, January 2026).",
+  "The suicide line is the 988 Suicide and Crisis Lifeline. Call, text or chat 988.",
+  "An SGLT2 inhibitor can start down to an eGFR of 20, for the kidney and the heart, with or without diabetes.",
+  "Race is out of the equations: for kidney function since 2021, for lung function since 2022.",
 ];
 
 export default function Home() {
@@ -38,11 +37,11 @@ export default function Home() {
         <div className="absolute -right-12 -top-12 h-52 w-52 rounded-full bg-primary/10" />
         <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
           <div className="min-w-0 flex-1">
-            <h1 className="text-3xl font-bold tracking-tight">Emergency Master</h1>
-            <p className="mt-2 max-w-xl text-muted-foreground">Emergency medicine for children and adults, from the door to the way home: triage a line of walk-ins, run a code, a DKA or a septic shock against the clock, read generated tracings, films, CTs and ultrasound, press the ankle that hurts, follow a baby with a fever day by day, and leave each page with a dose, a cutoff and a place to go. Then run a whole shift. Every fact links to its source.</p>
+            <h1 className="text-3xl font-bold tracking-tight">Chronic Care Master</h1>
+            <p className="mt-2 max-w-xl text-muted-foreground">Long-term illness in children and adults, in two parts. First the six diseases: diabetes, high blood pressure, heart failure, asthma, COPD, and depression with anxiety. Then the years after the diagnosis: reading trends, raising and stopping drugs, several conditions at once, children growing up. Then try it: ten years with one patient, 20 minutes a visit. Every fact links to its source.</p>
             <div className="mt-4 flex flex-wrap gap-2">
               <Link to={`/learn/${next.id}`} className="inline-flex items-center gap-1 rounded-xl bg-primary px-4 py-2 font-medium text-primary-foreground">{overall > 0 ? 'Continue' : 'Start'}: {next.name} <ArrowRight className="h-4 w-4" /></Link>
-              <Link to="/shift" className="inline-flex items-center gap-1 rounded-xl border px-4 py-2 font-medium">Run one shift</Link>
+              <Link to="/years" className="inline-flex items-center gap-1 rounded-xl border px-4 py-2 font-medium">Live ten years</Link>
               <Link to="/practice" className="inline-flex items-center gap-1 rounded-xl border px-4 py-2 font-medium">Quiz me</Link>
             </div>
           </div>
@@ -53,40 +52,45 @@ export default function Home() {
         </div>
       </Card>
 
-      <div className="grid gap-4 md:grid-cols-2">
-        {ORDER.map((pid) => {
-          const pl = PILLARS[pid];
-          return (
-            <Card key={pid} className="min-w-0 p-4">
-              <div className="mb-3 sm:flex sm:items-baseline sm:justify-between sm:gap-4">
-                <h2 className="shrink-0 font-semibold" style={{ color: `hsl(${pl.hue} 60% 42%)` }}>{pl.name}</h2>
-                <span className="block text-xs text-muted-foreground sm:text-right">{pl.blurb}</span>
-              </div>
-              <div className="grid grid-cols-1 gap-1">
-                {ms.filter((m) => m.t.pillar === pid).map(({ t, v }) => (
-                  <Link key={t.id} to={`/learn/${t.id}`} className="flex min-w-0 items-center gap-3 rounded-xl p-1.5 hover:bg-muted">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ background: `hsl(${t.hue} 70% 50% / .15)` }}><TopicIcon name={t.icon} className="h-5 w-5" style={{ color: `hsl(${t.hue} 65% 40%)` }} /></span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-medium">{t.name}</span>
-                      <span className="block truncate text-xs text-muted-foreground">{t.oneLiner}</span>
-                    </span>
-                    <Ring value={v} size={34} stroke={4} color={`hsl(${t.hue} 65% 45%)`} label={`${t.name} ${Math.round(v * 100)}%`} />
-                  </Link>
-                ))}
-                {NOTES.filter((n) => n.pillar === pid).map((n) => (
-                  <Link key={n.id} to={`/learn/${n.id}`} className="flex min-w-0 items-center gap-3 rounded-xl p-1.5 hover:bg-muted">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ background: `hsl(${n.hue} 70% 50% / .15)` }}><TopicIcon name={n.icon} className="h-5 w-5" style={{ color: `hsl(${n.hue} 65% 40%)` }} /></span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-medium">{n.name}</span>
-                      <span className="block truncate text-xs text-muted-foreground">{n.blurb}</span>
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </Card>
-          );
-        })}
-      </div>
+      {PARTS.map((part) => (
+        <section key={part.name} className="space-y-3">
+          <div><h2 className="text-xl font-bold">{part.name}</h2><p className="text-sm text-muted-foreground">{part.blurb}</p></div>
+          <div className="grid gap-4 md:grid-cols-2">
+            {part.pillars.map((pid) => {
+              const pl = PILLARS[pid];
+              return (
+                <Card key={pid} className="min-w-0 p-4">
+                  <div className="mb-3 sm:flex sm:items-baseline sm:justify-between sm:gap-4">
+                    <h3 className="shrink-0 font-semibold" style={{ color: `hsl(${pl.hue} 60% 42%)` }}>{pl.name}</h3>
+                    <span className="block text-xs text-muted-foreground sm:text-right">{pl.blurb}</span>
+                  </div>
+                  <div className="grid grid-cols-1 gap-1">
+                    {ms.filter((m) => m.t.pillar === pid).map(({ t, v }) => (
+                      <Link key={t.id} to={`/learn/${t.id}`} className="flex min-w-0 items-center gap-3 rounded-xl p-1.5 hover:bg-muted">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ background: `hsl(${t.hue} 70% 50% / .15)` }}><TopicIcon name={t.icon} className="h-5 w-5" style={{ color: `hsl(${t.hue} 65% 40%)` }} /></span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-sm font-medium">{t.name}</span>
+                          <span className="block truncate text-xs text-muted-foreground">{t.oneLiner}</span>
+                        </span>
+                        <Ring value={v} size={34} stroke={4} color={`hsl(${t.hue} 65% 45%)`} label={`${t.name} ${Math.round(v * 100)}%`} />
+                      </Link>
+                    ))}
+                    {NOTES.filter((n) => n.pillar === pid).map((n) => (
+                      <Link key={n.id} to={`/learn/${n.id}`} className="flex min-w-0 items-center gap-3 rounded-xl p-1.5 hover:bg-muted">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ background: `hsl(${n.hue} 70% 50% / .15)` }}><TopicIcon name={n.icon} className="h-5 w-5" style={{ color: `hsl(${n.hue} 65% 40%)` }} /></span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-sm font-medium">{n.name}</span>
+                          <span className="block truncate text-xs text-muted-foreground">{n.blurb}</span>
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                </Card>
+              );
+            })}
+          </div>
+        </section>
+      ))}
 
       <Card className="p-4">
         <h2 className="mb-3 font-semibold">What changed lately</h2>
