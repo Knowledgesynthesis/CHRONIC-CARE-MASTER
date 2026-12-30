@@ -20,7 +20,7 @@ import {
 // Several conditions at once and later life.
 const RED = 'hsl(350 72% 50%)';
 const GREEN = 'hsl(150 60% 38%)';
-const AMBER = 'hsl(38 92% 46%)';
+const AMBER = 'hsl(32 92% 40%)';
 const BLUE = 'hsl(212 75% 52%)';
 const Go = ({ id, children }: { id: string; children: ReactNode }) => <Link to={`/learn/${id}`} className="font-medium text-primary hover:underline">{children}</Link>;
 function Chip({ on, onClick, children, disabled, tone, title }: { on: boolean; onClick: () => void; children: ReactNode; disabled?: boolean; tone?: 'right' | 'wrong'; title?: string }) {
@@ -586,7 +586,7 @@ function WhatToStop() {
       <svg viewBox="0 0 360 84" className="h-auto w-full" role="img" aria-label="Time left against the time that treatments need"><title>Time left against the time that treatments need</title>
         <line x1={14} x2={344} y1={48} y2={48} stroke="currentColor" strokeOpacity={0.4} strokeWidth={2} /><rect x={14} y={44} width={Math.max(2, X(p.months) - 14)} height={8} rx={4} fill="hsl(285 60% 58%)" />
         {([[0.5, 'pain relief'], [12, 'bone tablet'], [30, 'statin'], [120, 'screening']] as const).map(([m, l], i) => <g key={l}><circle cx={X(m)} cy={48} r={5} fill={m <= p.months ? GREEN : RED} /><text x={X(m)} y={i % 2 ? 37 : 24} textAnchor={i === 0 ? 'start' : i === 3 ? 'end' : 'middle'} fontSize={10.5} fill="currentColor">{l}</text><line x1={X(m)} x2={X(m)} y1={i % 2 ? 39 : 27} y2={43} stroke="currentColor" strokeOpacity={0.4} /></g>)}
-        <g fontSize={10} className="fill-muted-foreground">{([[1, '1 month'], [12, '1 year'], [120, '10 years']] as const).map(([m, l]) => <text key={l} x={X(m)} y={66} textAnchor="middle">{l}</text>)}<text x={14} y={80}>purple: time this person probably has; dots: when a treatment starts to pay</text></g>
+        <g fontSize={10} className="fill-muted-foreground">{([[1, '1 month'], [12, '1 year'], [120, '10 years']] as const).map(([m, l]) => <text key={l} x={X(m)} y={66} textAnchor="middle">{l}</text>)}<text x={14} y={80}>purple: time left; dots: when a treatment starts to pay</text></g>
       </svg>
       <ul className="mt-2 space-y-2">
         {p.items.map((x, i) => <li key={x.n} className="rounded-xl border p-2.5"><div className="flex flex-wrap items-center justify-between gap-2"><span className="min-w-0 text-sm font-medium">{x.n}</span><span className="flex gap-1">{(['keep', 'stop', 'taper'] as const).map((k) => <Chip key={k} on={a[i] === k} disabled={checked} tone={checked ? (k === x.act ? 'right' : a[i] === k ? 'wrong' : undefined) : undefined} onClick={() => setA((v) => ({ ...v, [i]: k }))}>{AN[k]}</Chip>)}</span></div>{checked && <p className="mt-1 text-sm text-muted-foreground">{x.why}</p>}</li>)}

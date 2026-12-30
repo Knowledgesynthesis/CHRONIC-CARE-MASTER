@@ -21,7 +21,7 @@ const xs = [0, 2, 4, 6, 8, 10];
 function Strip({ p, s }: { p: Patient; s: S }) {
   const [ref, k] = useLabelScale(360, 1.5); const X = (m: number) => 12 + (m / MONTHS) * 336; const big = s.ev.filter((e) => p.events[e.key] && !['ill', 'gap'].includes(e.key));
   return (
-    <svg ref={ref} viewBox="0 0 360 46" className="h-auto w-full" role="img" aria-label={`${s.ev.length} events and ${s.seen.length} visits so far`}>
+    <svg ref={ref} viewBox="0 0 360 46" preserveAspectRatio="xMinYMid meet" className="h-auto w-full max-w-2xl" role="img" aria-label={`Events so far: ${s.ev.length}. Visits so far: ${s.seen.length}.`}>
       <rect x={12} y={20} width={336} height={6} rx={3} fill="currentColor" opacity={0.12} /><rect x={12} y={20} width={X(s.m) - 12} height={6} rx={3} fill={`hsl(${HUE.me} 60% 55%)`} opacity={0.6} />
       {s.seen.map((m) => <line key={m} x1={X(m)} x2={X(m)} y1={27} y2={33} stroke="currentColor" strokeOpacity={0.6} />)}
       {big.map((e, i) => <path key={i} d={`M${X(e.m)},18 l-4,-8 h8Z`} fill="hsl(350 75% 52%)"><title>{`${when(e.m)}: ${p.events[e.key]}`}</title></path>)}
@@ -71,7 +71,7 @@ function Lives({ rows, unit }: { rows: { name: string; hue: number; x: number[] 
   const [ref, k] = useLabelScale(360, 1.5); const top = Math.max(4, ...rows.flatMap((r) => r.x)); const bin = Math.max(1, Math.ceil((top + 1) / 24)); const n = Math.ceil((top + 1) / bin); const H = 54; const w = 330 / n;
   const bars = rows.map((r) => { const b = Array(n).fill(0) as number[]; r.x.forEach((v) => { b[Math.min(n - 1, Math.floor(v / bin))] += 1; }); return b; }); const peak = Math.max(...bars.flat());
   return (
-    <svg ref={ref} viewBox={`0 0 360 ${rows.length * (H + 18) + 26}`} className="h-auto w-full" role="img" aria-label={rows.map((r) => `${r.name}: ${mean(r.x).toFixed(1)}`).join(', ')}>
+    <svg ref={ref} viewBox={`0 0 360 ${rows.length * (H + 18) + 26}`} preserveAspectRatio="xMinYMid meet" className="h-auto w-full max-w-xl" role="img" aria-label={rows.map((r) => `${r.name}: ${mean(r.x).toFixed(1)}`).join(', ')}>
       {rows.map((r, i) => { const y = i * (H + 18) + 14; const mx = 15 + ((mean(r.x) + 0.5) / bin) * w; return (
         <g key={r.name}>
           <text x={15} y={y - 3} fontSize={11 * k} fill="currentColor">{r.name}: average {mean(r.x).toFixed(1)}</text>
@@ -151,7 +151,7 @@ function Game({ p, back }: { p: Patient; back: () => void }) {
     <div ref={top} className="scroll-mt-20 space-y-4">
       <button type="button" onClick={back} className="inline-flex items-center gap-1 text-sm font-medium text-primary"><ArrowLeft className="h-4 w-4" /> All patients</button>
       <section className="rounded-2xl border bg-card p-4">
-        <div className="flex flex-wrap items-baseline justify-between gap-2"><h1 className="text-xl font-bold">{p.who}{s.m >= 12 ? `, now ${p.age + Math.floor(s.m / 12)}` : ''}</h1><span className="text-sm font-semibold tabular-nums text-primary">{over ? 'Ten years are over' : when(s.m)}</span></div>
+        <div className="flex flex-wrap items-baseline justify-between gap-2"><h1 className="text-xl font-bold">{p.who.replace(/\d+$/, String(p.age + Math.floor(s.m / 12)))}</h1><span className="text-sm font-semibold tabular-nums text-primary">{over ? 'Ten years are over' : when(s.m)}</span></div>
         <p className="mt-1 text-sm">{p.line} <span className="text-muted-foreground">{p.story}</span> <Cite ids={p.src} /></p>
         <div className="mt-2 max-w-2xl"><Strip p={p} s={s} /></div>
       </section>

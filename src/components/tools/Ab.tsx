@@ -18,7 +18,7 @@ import {
 
 const RED = 'hsl(350 72% 50%)';
 const GREEN = 'hsl(150 60% 38%)';
-const AMBER = 'hsl(38 92% 46%)';
+const AMBER = 'hsl(32 92% 40%)';
 const BLUE = 'hsl(212 75% 52%)';
 const Go = ({ id, children }: { id: string; children: ReactNode }) => <Link to={`/learn/${id}`} className="font-medium text-primary hover:underline">{children}</Link>;
 
@@ -639,7 +639,7 @@ function TypeTwoMap() {
             <text x={244} y={192} className="fill-current">plugging, cough</text>
           </g>
           <text x={8} y={232} className="fill-current">Gray means this drug has cut the link above it.</text>
-          <text x={8} y={244} className="fill-current">Nothing here blocks the job of the inhaled steroid, which goes on alongside.</text>
+          <text x={8} y={244} className="fill-current">The inhaled steroid goes on beside all of these.</text>
         </g>
       </svg>
       <div className="mt-2" aria-live="polite"><Verdict tone="info" title={b.name}>{b.say}</Verdict></div>

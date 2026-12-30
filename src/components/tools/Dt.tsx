@@ -19,7 +19,7 @@ import {
 
 const RED = 'hsl(350 72% 50%)';
 const GREEN = 'hsl(150 60% 38%)';
-const AMBER = 'hsl(38 92% 46%)';
+const AMBER = 'hsl(32 92% 40%)';
 const BLUE = 'hsl(212 75% 52%)';
 const Go = ({ id, children }: { id: string; children: ReactNode }) => <Link to={`/learn/${id}`} className="font-medium text-primary hover:underline">{children}</Link>;
 function Chip({ on, onClick, children, disabled, tone, title }: { on: boolean; onClick: () => void; children: ReactNode; disabled?: boolean; tone?: 'right' | 'wrong'; title?: string }) {
@@ -598,7 +598,7 @@ function FootExam() {
   return (
     <Frame id="foot-exam" title="Examine the foot" sub="Press each monofilament point, feel the pulses, look at the shape." src={['dt-ada12']}>
       <p className="text-sm text-muted-foreground">{f.name}, type 2 diabetes for 14 years.</p>
-      <div className="mt-2 flex flex-wrap gap-3 sm:flex-nowrap">
+      <div className="mt-2 flex flex-col items-center gap-3 sm:flex-row sm:items-start">
         <svg viewBox="0 0 230 292" className="h-auto w-full max-w-[230px]" role="group" aria-label="Sole of the left foot with ten test points">
           <title>Sole of the left foot, ten monofilament points</title>
           <g fill="hsl(28 42% 72%)" stroke="currentColor" strokeOpacity={0.45}>
@@ -616,7 +616,7 @@ function FootExam() {
               <text x={x} y={y + 4} textAnchor="middle" fontSize={10} fill={on ? 'white' : 'currentColor'}>{on ? (numb ? '0' : '1') : i + 1}</text>
             </g>; })}
         </svg>
-        <div className="min-w-0 flex-1 space-y-2">
+        <div className="w-full min-w-0 space-y-2 sm:flex-1">
           <Stat label="Points felt" value={`${tested.filter((i) => !f.numb[i]).length} of ${tested.length} tested`} tone={lops ? RED : undefined} />
           <Toggle label="Feel the pulses" on={pulse} onChange={setPulse} hint={pulse ? (f.pad ? 'Dorsalis pedis and posterior tibial not felt' : 'Both pulses easily felt') : 'Dorsalis pedis and posterior tibial'} />
           <Toggle label="Look at skin and shape" on={look} onChange={setLook} hint={look ? `${f.deform ?? 'No deformity'}${f.past ? `; history: ${f.past}` : '; no past ulcer'}` : 'Deformity, callus, nails, between the toes'} />

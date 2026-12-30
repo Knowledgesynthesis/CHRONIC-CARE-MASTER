@@ -3,7 +3,7 @@ import { DOMAINS } from './all';
 
 export const PILLARS: Record<Pillar, { name: string; blurb: string; hue: number }> = {
   diabetes: { name: 'Diabetes', blurb: 'Types, glucose goals, drugs, insulin, low glucose, organs to protect, children, daily life', hue: 32 },
-  pressure: { name: 'Hypertension', blurb: 'Measuring it right, stages and goals, drugs, resistant and severe pressure, children', hue: 352 },
+  pressure: { name: 'Hypertension', blurb: 'Measuring it right, stages and goals, children, and guideline links for the drugs', hue: 352 },
   failure: { name: 'Heart failure', blurb: 'Types, the failing pump, wet or dry, the four pillars, devices, follow-up, children', hue: 12 },
   asthma: { name: 'Asthma', blurb: 'Diagnosis, control, steps, inhalers by hand, triggers, attacks, severe asthma, children', hue: 204 },
   copd: { name: 'COPD', blurb: 'Diagnosis, groups A, B and E, drugs, exacerbations, oxygen and rehab, stopping smoking', hue: 178 },

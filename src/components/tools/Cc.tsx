@@ -19,7 +19,7 @@ import {
 
 const RED = 'hsl(350 72% 50%)';
 const GREEN = 'hsl(150 60% 38%)';
-const AMBER = 'hsl(38 92% 46%)';
+const AMBER = 'hsl(32 92% 40%)';
 const BLUE = 'hsl(212 75% 52%)';
 const Go = ({ id, children }: { id: string; children: ReactNode }) => <Link to={`/learn/${id}`} className="font-medium text-primary hover:underline">{children}</Link>;
 function Chip({ on, onClick, children, disabled, tone, label }: { on: boolean; onClick: () => void; children: ReactNode; disabled?: boolean; tone?: 'right' | 'wrong'; label?: string }) {

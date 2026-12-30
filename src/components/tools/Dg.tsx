@@ -18,7 +18,7 @@ import {
 // Diabetes: types, glucose goals, living with it, children.
 const RED = 'hsl(350 72% 50%)';
 const GREEN = 'hsl(150 60% 38%)';
-const AMBER = 'hsl(38 92% 46%)';
+const AMBER = 'hsl(32 92% 40%)';
 const BLUE = 'hsl(212 75% 52%)';
 const VIOLET = 'hsl(275 55% 56%)';
 const BROWN = 'hsl(8 65% 40%)';
