@@ -232,7 +232,7 @@ function SteppedTrials() {
       <Crowd groups={counts.slice(0, n).map((c, i) => ({ count: c, label: `well after step ${i + 1}`, hue: hues[i] }))} title={`Of 100 starters, ${Math.round(sum)} in remission after ${n} steps`} />
       <svg viewBox="0 0 360 128" className="mt-3 h-auto w-full" role="img" aria-label="Remission rate at each step">
         <title>Remission rate among those who entered each step</title>
-        {r.map((v, i) => { const x = 24 + i * 84; const h = v * 2.2; return <g key={i} opacity={i < n ? 1 : 0.3}><rect x={x} y={104 - h} width={56} height={h} rx={5} fill={`hsl(${hues[i]} 60% 48%)`} /><text x={x + 28} y={98 - h} textAnchor="middle" fontSize={12} fontWeight={700} fill="currentColor">{v}%</text><text x={x + 28} y={120} textAnchor="middle" fontSize={11} fill="currentColor">step {i + 1}</text></g>; })}
+        {r.map((v, i) => { const x = 24 + i * 84; const h = v * 2.2; return <g key={i} opacity={i < n ? 1 : 0.55}><rect x={x} y={104 - h} width={56} height={h} rx={5} fill={`hsl(${hues[i]} 60% 48%)`} /><text x={x + 28} y={98 - h} textAnchor="middle" fontSize={12} fontWeight={700} fill="currentColor">{v}%</text><text x={x + 28} y={120} textAnchor="middle" fontSize={11} fill="currentColor">step {i + 1}</text></g>; })}
         <line x1={10} x2={350} y1={104} y2={104} stroke="currentColor" strokeOpacity={0.4} />
       </svg>
       <div className="mt-3"><Verdict tone={n < 3 ? 'info' : 'warn'} title={`${Math.round(sum)} of 100 well after ${n} step${n === 1 ? '' : 's'}`}>
