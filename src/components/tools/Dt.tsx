@@ -491,7 +491,7 @@ function GlucagonPick() {
       <div className="mt-3 flex flex-wrap gap-1.5">{PRODS.map((x) => <Chip key={x.v} on={p === x.v} onClick={() => setP(x.v)}>{x.l}</Chip>)}</div>
       <div className="my-3 grid grid-cols-2 gap-2">
         <Stat label="Dose" value={r.ok ? r.dose : 'not labeled'} tone={r.ok ? GREEN : RED} />
-        <Stat label="Second dose if no answer" value={r.ok ? 'after 15 minutes, new device' : '—'} />
+        <Stat label="Second dose if no answer" value={r.ok ? 'after 15 minutes, new device' : 'none'} />
       </div>
       <div aria-live="polite"><Verdict tone={r.ok ? 'ok' : 'stop'} title={r.why}>
         {r.ok ? 'Lay the person on one side. Give it, call 911, stay with them. When they wake: fast sugar, then food. Nausea and vomiting are common afterwards.' : 'Pick a product that covers this age and weight, or use what the kit holds while the ambulance is called.'}

@@ -22,14 +22,13 @@ const asthma: Patient = {
     { id: 'spiro', label: 'Spirometry', g: 'look', min: 3, run: (s) => `FEV1 ${measure(s, 'fev', 3, 0)}% of predicted.` },
     { id: 'height', label: 'Measure height, plot the speed', g: 'look', min: 1, run: (s) => { const o = s.obs.cm ?? []; const x = measure(s, 'cm', 0.3); const b = o.filter(([t]) => s.m / 12 - t >= 0.45).slice(-1)[0]; return b ? `Height ${x} cm: ${((x - b[1]) / (s.m / 12 - b[0])).toFixed(1)} cm a year.` : `Height ${x} cm.`; } },
     { id: 'tech', label: 'Watch the inhaler and spacer being used', g: 'look', min: 2, run: (s) => { const w = s.v.tech; s.v.tech = 1; return w < 0.8 ? ['Spacer was in a drawer, and he breathed through the nose. Shown again.', 'bad'] : ['Good technique.', 'good']; } },
-    mood,
     { id: 'ics', label: 'Low-dose inhaled steroid every day', g: 'start', min: 3, hold: true, load: 2, gate: (s) => s.on.smart !== undefined && 'already in the one-inhaler plan' },
     { id: 'smart', label: 'One inhaler for every day and for relief (steroid plus formoterol)', g: 'start', min: 4, hold: true, load: 1, run: (s) => { delete s.on.ics; return ['Albuterol goes into the drawer. One inhaler for both jobs.', 'good']; } },
     { id: 'plan', label: 'Written action plan', g: 'help', min: 3, run: () => 'Green, yellow and red steps, one copy for the fridge, one for the bag.' },
     { id: 'smoke', label: 'Help the father stop smoking', g: 'help', min: 4, gate: (s) => (!s.v.smoke ? 'the home is smoke-free' : since(s, 'smoke') < 4 && 'the last try was under 4 months ago'), run: (s) => { if (u(s.seed, s.m, 'smoke') < 0.22) { s.v.smoke = 0; return ['He stopped. The home is smoke-free.', 'good']; } return 'He tried, and smokes on the balcony now. Better, not enough.'; } },
     { id: 'school', label: 'School: form, spare inhaler, teacher told', g: 'help', min: 2, gate: (s) => since(s, 'school') < 9 && 'done for this school year' },
     { id: 'teen', label: 'See the teenager alone for part of the visit', g: 'help', min: 4, gate: (s) => s.m < 48 && 'from about 11 or 12 years', run: (s) => { if (s.v.vape) { s.v.vape = 0; return ['Alone, he says that he vapes and leaves the inhaler at home. A plan for both.', 'good']; } return ['Alone, he says that the inhaler is embarrassing. He picks a time at home for it.', 'good']; } },
-    ask, simple, cost, shots, treatMood,
+    ask, simple, cost, shots,
   ],
   due: [
     { act: 'act', name: 'Control score', every: 6 }, { act: 'tech', name: 'Inhaler technique', every: 6 }, { act: 'spiro', name: 'Spirometry', every: 12 }, { act: 'height', name: 'Height', every: 12 },
@@ -43,7 +42,7 @@ const asthma: Patient = {
     const age = 7 + s.m / 12; const speed = age < 11 ? 5.8 : age < 13 ? 7.2 : age < 14.5 ? 9 : age < 16 ? 4.5 : 1.6;
     s.v.cm += (speed - (s.v.ics > 0 && s.v.ics <= 18 ? 0.55 : 0)) / 12;
     const smoky = s.v.smoke * 0.3 + s.v.vape * 0.3; const wave = [1.2, 1.2, 1.1, 1, 0.9, 0.7, 0.45, 0.9, 2.3, 1.3, 1.1, 1.2][cal(s)];
-    drift(s, 'act', clamp(17.3 + 8 * ics + 1 * smart - 3 * smoky - (wave > 2 ? 1.5 : 0) - (s.v.sad ? 1.5 : 0), 6, 25), 0.45); drift(s, 'fev', clamp(83 + 14 * ics - 5 * smoky, 65, 104), 0.12);
+    drift(s, 'act', clamp(17.3 + 8 * ics + 1 * smart - 3 * smoky - (wave > 2 ? 1.5 : 0), 6, 25), 0.45); drift(s, 'fev', clamp(83 + 14 * ics - 5 * smoky, 65, 104), 0.12);
     const rate = 0.95 * (1 - 0.5 * ics) * (1 - 0.4 * smart) * (1 + smoky) * wave * (since(s, 'shots') <= 12 ? 0.92 : 1) * (since(s, 'plan') <= 14 ? 0.85 : 1);
     if (hit(s, 'attack', rate, cal(s) === 8 ? 'September, back to school: an attack, steroid tablets for 5 days.' : 'An attack: steroid tablets for 5 days.') && u(s.seed, s.m, 'bed') < (since(s, 'plan') <= 14 ? 0.12 : 0.25)) { s.ev.push({ m: s.m, key: 'admit' }); say(s, 'Two nights in hospital on oxygen.', 'bad'); }
   },

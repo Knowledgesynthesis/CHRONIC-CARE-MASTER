@@ -135,17 +135,17 @@ export function play(p: Patient, seed: number, way: Way): S {
   return s;
 }
 /** Your own decisions, replayed on another copy of the patient who has different luck. */
-export function replay(p: Patient, seed: number, dec: S['dec']): S {
-  const s = begin(p, seed); let i = 0;
-  while (s.m < MONTHS) { while (i < dec.length && dec[i].m <= s.m) { const d = dec[i++]; if (d.off) stopIt(p, s, d.id); else if (!why(p, s, d.id)) doIt(p, s, d.id); } month(p, s); }
+export function replay(p: Patient, seed: number, dec: S['dec'], seen: number[] = []): S {
+  const s = begin(p, seed); let i = 0; const at = new Set(seen);
+  while (s.m < MONTHS) { while (i < dec.length && dec[i].m <= s.m) { const d = dec[i++]; if (d.off) stopIt(p, s, d.id); else if (!why(p, s, d.id)) doIt(p, s, d.id); } if (at.has(s.m) && s.m) s.seen.push(s.m); month(p, s); }
   return s;
 }
 export const total = (s: S) => s.ev.length;
 export const LIVES = 100;
 /** Bad events in 100 copies: yours, usual care and a careful plan. */
-export function many(p: Patient, seed: number, dec: S['dec']) {
+export function many(p: Patient, seed: number, dec: S['dec'], seen: number[] = []) {
   const mine: number[] = [], usual: number[] = [], careful: number[] = [];
-  for (let i = 0; i < LIVES; i++) { const k = seed + 1 + i * 13; mine.push(total(replay(p, k, dec))); usual.push(total(play(p, k, 'usual'))); careful.push(total(play(p, k, 'careful'))); }
+  for (let i = 0; i < LIVES; i++) { const k = seed + 1 + i * 13; mine.push(total(replay(p, k, dec, seen))); usual.push(total(play(p, k, 'usual'))); careful.push(total(play(p, k, 'careful'))); }
   return { mine, usual, careful };
 }
 export const mean = (x: number[]) => x.reduce((a, b) => a + b, 0) / Math.max(1, x.length);

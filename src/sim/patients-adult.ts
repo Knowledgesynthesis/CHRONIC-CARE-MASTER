@@ -165,7 +165,7 @@ const hf: Patient = {
     { act: 'labs', name: 'Potassium and kidneys', every: 6 }, { act: 'pills', name: 'Every pill bottle', every: 12 }, { act: 'iron', name: 'Iron', every: 24 }, { act: 'echo', name: 'Echo', every: 12, until: 24 },
     { act: 'shots', name: 'Vaccines', every: 12 }, { act: 'mood', name: 'Mood', every: 12 }, { act: 'wishes', name: 'Wishes', every: 36 },
   ],
-  life: [{ m: 44, text: 'The knee is worse. The pharmacy sold something for it.', run: (s) => { s.v.nsaid = 1; } }, { m: 82, text: 'Feels completely well, and wonders why all the pills.', run: (s) => { s.v.well = 1; } }],
+  life: [{ m: 44, text: 'The knee is worse. The pharmacy sold something for it.', run: (s) => { s.v.nsaid = 1; } }, saddens(26, 'Has stopped singing in the choir. Says that there is no point.'), { m: 82, text: 'Feels completely well, and wonders why all the pills.', run: (s) => { s.v.well = 1; } }],
   step: (s) => {
     s.v.push = s.v.well && since(s, 'ask') > 14 ? -0.28 : 0;
     const d = 0.55 + 0.45 * s.v.dose; const g = (x: string) => f(s, x, 3) * (x === 'sglt' ? 1 : d); const resp = 0.5 + 1.1 * u(s.seed, 0, 'resp');

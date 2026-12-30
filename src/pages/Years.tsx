@@ -85,7 +85,7 @@ function Lives({ rows, unit }: { rows: { name: string; hue: number; x: number[] 
 }
 
 function Debrief({ p, s, seed, again, other }: { p: Patient; s: S; seed: number; again: (fresh: boolean) => void; other: () => void }) {
-  const usual = useMemo(() => play(p, seed, 'usual'), [p, seed]); const careful = useMemo(() => play(p, seed, 'careful'), [p, seed]); const lives = useMemo(() => many(p, seed, s.dec), [p, seed, s.dec]);
+  const usual = useMemo(() => play(p, seed, 'usual'), [p, seed]); const careful = useMemo(() => play(p, seed, 'careful'), [p, seed]); const lives = useMemo(() => many(p, seed, s.dec, s.seen), [p, seed, s.dec, s.seen]);
   const runs = [{ name: 'You', s, hue: HUE.me }, { name: 'Slow, usual care', s: usual, hue: HUE.usual }, { name: 'Careful plan', s: careful, hue: HUE.careful }];
   const grid = onTime(p, s); const n = (r: S, key: string) => r.ev.filter((e) => e.key === key).length; const lessons = p.lessons(s); const got = lessons.filter((l) => l.ok).length;
   return (
