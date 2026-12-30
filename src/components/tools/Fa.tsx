@@ -81,8 +81,8 @@ function HeartCut({ edv, esv, wall, phase, label }: { edv: number; esv: number; 
   return (
     <svg viewBox="0 0 360 252" className="h-auto w-full" role="img" aria-label={label}>
       <title>{label}</title>
-      <ellipse cx={(cx - (rx + w) * 0.9).toFixed(1)} cy={cy + 6} rx={((rx + w) * 0.85).toFixed(1)} ry={((ry + w) * 0.85).toFixed(1)} fill="hsl(212 50% 72% / .55)" stroke="hsl(212 45% 55%)" strokeWidth={1.2} />
-      <text x={Math.max(30, cx - (rx + w) * 1.5)} y={cy + 10} fontSize={11} textAnchor="middle" fill="#fff" fontWeight={600}>right</text>
+      <ellipse cx={(cx - (rx + w) * 0.9).toFixed(1)} cy={cy + 6} rx={((rx + w) * 0.85).toFixed(1)} ry={((ry + w) * 0.85).toFixed(1)} fill="hsl(212 45% 80%)" stroke="hsl(212 45% 55%)" strokeWidth={1.2} />
+      <text x={Math.max(30, cx - (rx + w) * 1.5)} y={cy + 10} fontSize={11} textAnchor="middle" fill="hsl(212 60% 22%)">right</text>
       <ellipse cx={cx} cy={cy} rx={rx + w} ry={ry + w} fill={MUSCLE} stroke="hsl(350 40% 40%)" strokeWidth={1.2} />
       <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill={BLOOD} />
       <ellipse cx={cx} cy={Math.max(26, cy - ry - w - 22)} rx={28} ry={18} fill="hsl(350 60% 85%)" stroke="hsl(350 40% 50%)" strokeWidth={1.1} />
